@@ -44,7 +44,7 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
   const seo = serviceSeo[service.id];
   return <main className={styles.page}>
-    <header className={styles.header}><Link href="/" className={styles.brand} aria-label="Duggled, volver al inicio"><span className={styles.mark} aria-hidden="true" /><span>duggled<span>.</span></span></Link><Link href="/#servicios" className={styles.back}><ArrowLeft size={17} aria-hidden="true" /> Todos los servicios</Link></header>
+    <header className={styles.header}><Link href="/" className={styles.brand} aria-label="Duggled, volver al inicio"><span className={styles.mark} aria-hidden="true" /><span>duggled<span>.</span></span></Link><Link href="/servicios" className={styles.back}><ArrowLeft size={17} aria-hidden="true" /> Todos los servicios</Link></header>
     <section className={styles.hero}>
       <div className={styles.visual}><div className={styles.visualMeta}><span>{service.category}</span><span>{String(serviceCatalog.indexOf(service) + 1).padStart(2, '0')} / 08</span></div><Image src={service.image} width={941} height={1672} sizes="(max-width: 760px) calc(100vw - 36px), 38vw" priority alt={service.imageAlt} /></div>
       <div className={styles.content}>
