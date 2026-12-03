@@ -17,7 +17,7 @@ export default function Automatizaciones(){
 const wa=new URL(contact);wa.searchParams.set('text','Hola Duggled, quiero consultar por automatizaciones para mi negocio.');
 const structured={'@context':'https://schema.org','@graph':[{'@type':'Service','@id':url+'#service',name:'Automatizaciones para empresas',serviceType:'Automatización de procesos e integraciones con IA',url,description,areaServed:{'@type':'Country',name:'Argentina'},provider:{'@type':'ProfessionalService',name:'Duggled',url:siteOrigin}},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Inicio',item:siteOrigin},{'@type':'ListItem',position:2,name:'Automatizaciones',item:url}]}]};
 return <main className={styles.page}>
-<header className={styles.header}><Link href="/" className={styles.brand}>duggled<span>.</span></Link><Link href="/#servicios">← Todos los servicios</Link></header>
+<header className={styles.header}><Link href="/" className={styles.brand}>duggled<span>.</span></Link><Link href="/servicios">← Todos los servicios</Link></header>
 <article className={styles.wrap}>
 <span className={styles.kicker}>AUTOMATIZACIONES · INTEGRACIONES · IA</span>
 <h1>Automatizaciones para empresas.<br/><em>Menos tareas repetitivas. Más tiempo para crecer.</em></h1>
