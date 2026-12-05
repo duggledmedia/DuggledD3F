@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import ShareService from '@/components/duggled/share-service';
 import { contact } from '@/lib/content';
-import { serviceCatalog } from '@/lib/service-catalog';
+import { formatServicePrice, serviceCatalog } from '@/lib/service-catalog';
 import { serviceSeo } from '@/lib/service-seo';
 import { siteOrigin } from '@/lib/site-url';
 import styles from './service-page.module.css';
@@ -51,7 +51,7 @@ export default async function ServicePage({ params }: Props) {
         <span className={styles.eyebrow}>{service.label}</span>
         <h1>{service.title[0]}<br/><em>{service.title[1]}</em></h1>
         <p className={styles.description}>{service.description}</p>
-        <div className={styles.commercial}><div><span>DESDE</span><strong><small>USD</small> {service.price}</strong><p>{service.unit}</p></div><div><span>{service.setup ? 'PUESTA EN MARCHA' : 'ENTREGA ESTIMADA'}</span><strong className={styles.deadline}>{service.deadline}</strong><p>{service.setup ? '+ gestión continua' : 'implementación por única vez'}</p></div></div>
+        <div className={styles.commercial}><div><span>DESDE</span><strong><small>USD</small> {formatServicePrice(service.price)}</strong><p>{service.unit}</p></div><div><span>{service.setup ? 'PUESTA EN MARCHA' : 'ENTREGA ESTIMADA'}</span><strong className={styles.deadline}>{service.deadline}</strong><p>{service.setup ? '+ gestión continua' : 'implementación por única vez'}</p></div></div>
         {service.setup && <p className={styles.setup}>Configuración inicial: <strong>USD {service.setup}</strong> por única vez.</p>}
         <div className={styles.actions}><a href={inquiry(service.label)} target="_blank" rel="noopener noreferrer">Quiero esta solución <ArrowUpRight size={21} aria-hidden="true" /></a><ShareService className={styles.share} slug={service.id} label={service.label} /></div>
         <div className={styles.includes}><span>QUÉ INCLUYE</span><ul>{service.includes.map(item => <li key={item}><Check size={16} aria-hidden="true"/><span>{item}</span></li>)}</ul><p>{service.exclusions}</p></div>

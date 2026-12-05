@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Plus } from 'lucide-react';
 import { contact } from '@/lib/content';
-import { serviceCatalog } from '@/lib/service-catalog';
+import { formatServicePrice, serviceCatalog } from '@/lib/service-catalog';
 import styles from './service-showroom.module.css';
 import ShareService from './share-service';
 
@@ -128,7 +128,7 @@ export default function ServiceShowroom() {
                   <h3>{service.title[0]}<br /><em>{service.title[1]}</em></h3>
                   <p className={styles.description}>{service.description}</p>
                   <div className={styles.commercial}>
-                    <div><span className={styles.metaLabel}>{service.setup ? 'HONORARIOS DESDE' : 'DESDE'}</span><p className={styles.price}><span>USD</span> {service.price}</p><span className={styles.unit}>{service.unit}</span></div>
+                    <div><span className={styles.metaLabel}>{service.setup ? 'HONORARIOS DESDE' : 'DESDE'}</span><p className={styles.price}><span>USD</span> {formatServicePrice(service.price)}</p><span className={styles.unit}>{service.unit}</span></div>
                     <div className={styles.deadline}><span className={styles.metaLabel}>{service.setup ? 'PUESTA EN MARCHA' : 'ENTREGA ESTIMADA'}</span><strong>{service.deadline}</strong><span className={styles.unit}>{service.setup ? '+ gestión continua' : 'implementación por única vez'}</span></div>
                   </div>
                   {service.setup && <p className={styles.setup}>Configuración inicial: <strong>USD {service.setup}</strong> por única vez.</p>}
@@ -160,7 +160,7 @@ export default function ServiceShowroom() {
                 <h3>{service.title[0]}<br /><em>{service.title[1]}</em></h3>
                 <p className={styles.description}>{service.description}</p>
                 <div className={styles.commercial}>
-                  <div><span className={styles.metaLabel}>{service.setup ? 'HONORARIOS DESDE' : 'DESDE'}</span><p className={styles.price}><span>USD</span> {service.price}</p><span className={styles.unit}>{service.unit}</span></div>
+                  <div><span className={styles.metaLabel}>{service.setup ? 'HONORARIOS DESDE' : 'DESDE'}</span><p className={styles.price}><span>USD</span> {formatServicePrice(service.price)}</p><span className={styles.unit}>{service.unit}</span></div>
                   <div className={styles.deadline}><span className={styles.metaLabel}>{service.setup ? 'PUESTA EN MARCHA' : 'ENTREGA ESTIMADA'}</span><strong>{service.deadline}</strong><span className={styles.unit}>{service.setup ? '+ gestión continua' : 'implementación por única vez'}</span></div>
                 </div>
                 {service.setup && <p className={styles.setup}>Configuración inicial: <strong>USD {service.setup}</strong> por única vez.</p>}
