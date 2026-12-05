@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { contact } from '@/lib/content';
-import { serviceCatalog } from '@/lib/service-catalog';
+import { formatServicePrice, serviceCatalog } from '@/lib/service-catalog';
 import { siteOrigin } from '@/lib/site-url';
 import styles from '../automatizaciones/page.module.css';
 
@@ -46,7 +46,7 @@ export default function ServiciosPage() {
                   <div key={id}>
                     <h3><Link href={`/servicios/${id}`}>{service.label}</Link></h3>
                     <p>{service.description}</p>
-                    <p><strong>Desde USD {service.price}</strong> {service.unit} · {service.setup ? 'Puesta en marcha: ' : 'Entrega: '}{service.deadline}.</p>
+                    <p><strong>Desde USD {formatServicePrice(service.price)}</strong> {service.unit} · {service.setup ? 'Puesta en marcha: ' : 'Entrega: '}{service.deadline}.</p>
                     {service.setup && <p>Configuración inicial: USD {service.setup} por única vez.</p>}
                   </div>
                 );
