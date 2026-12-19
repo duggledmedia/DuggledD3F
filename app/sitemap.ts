@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteOrigin, changeFrequency: 'monthly', priority: 1 },
     { url: `${siteOrigin}/servicios`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteOrigin}/automatizaciones`, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${siteOrigin}/asesoramiento-digital`, changeFrequency: 'monthly', priority: 0.9 },
     ...serviceCatalog.map(service => ({
       url: `${siteOrigin}/servicios/${service.id}`,
       changeFrequency: 'monthly' as const,

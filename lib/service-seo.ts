@@ -2,7 +2,7 @@ export type ServiceSeo = {keyword:string;intro:string;audience:string;benefits:s
 export const serviceSeo:Record<string,ServiceSeo> = {
   "asesoramiento-digital": {
     keyword: 'Asesoramiento digital para emprendedores en Argentina',
-    intro: 'Asesoramiento para redes sociales, sitios web y emprendimientos digitales. Por USD 65 revisamos tu caso y definimos juntos qué priorizar.',
+    intro: 'Asesoramiento para redes sociales, sitios web y emprendimientos digitales. Revisamos tu caso y definimos juntos qué priorizar.',
     audience: 'Podés consultar si recién estás armando tu proyecto o si ya vendés y querés entender qué mejorar.',
     benefits: [
       'Redes sociales. Qué publicar y cómo presentar tu propuesta.',
@@ -15,7 +15,7 @@ export const serviceSeo:Record<string,ServiceSeo> = {
       'Comparamos opciones y ordenamos los próximos pasos por prioridad.',
     ],
     faq: [
-      ['¿Cuánto cuesta el asesoramiento?', 'El valor es de USD 65 por consulta.'],
+      ['¿Cuánto cuesta el asesoramiento?', 'El valor es fijo por consulta.'],
       ['¿Puedo consultar si todavía no tengo una web ni redes?', 'Sí. Podemos partir de tu idea, identificar a quién querés llegar y elegir qué canal probar primero.'],
       ['¿Qué preparo para la consulta?', 'Traé tus preguntas y, si ya tenés redes o un sitio web, compartinos los enlaces para revisarlos.'],
       ['¿Incluye la implementación?', 'La consulta cubre el análisis y las recomendaciones. Si querés que implementemos los cambios, lo cotizamos por separado.'],

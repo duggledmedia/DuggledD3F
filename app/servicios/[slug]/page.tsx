@@ -1,3 +1,4 @@
+import { Pesos, RateNote } from '@/components/duggled/pesos';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -53,9 +54,11 @@ export default async function ServicePage({ params }: Props) {
         <span className={styles.eyebrow}>{service.label}</span>
         <h1>{service.title[0]}<br/><em>{service.title[1]}</em></h1>
         <p className={styles.description}>{service.description}</p>
-        <div className={styles.commercial}><div><span>{service.consultation ? 'VALOR' : 'DESDE'}</span><strong><small>USD</small> {formatServicePrice(service.price)}</strong><p>{service.unit}</p></div><div><span>{service.consultation ? 'FECHA Y HORA' : service.setup ? 'PUESTA EN MARCHA' : 'ENTREGA ESTIMADA'}</span><strong className={styles.deadline}>{service.deadline}</strong><p>{service.consultation ? 'por WhatsApp' : service.setup ? '+ gestión continua' : 'implementación por única vez'}</p></div></div>
-        {service.setup && <p className={styles.setup}>Configuración inicial: <strong>USD {service.setup}</strong> por única vez.</p>}
+        <div className={styles.commercial}><div><span>{service.consultation ? 'VALOR' : 'DESDE'}</span><strong><small>USD</small> {formatServicePrice(service.price)}</strong><Pesos usd={service.price} /><p>{service.unit}</p></div><div><span>{service.consultation ? 'FECHA Y HORA' : service.setup ? 'PUESTA EN MARCHA' : 'ENTREGA ESTIMADA'}</span><strong className={styles.deadline}>{service.deadline}</strong><p>{service.consultation ? 'por WhatsApp' : service.setup ? '+ gestión continua' : 'implementación por única vez'}</p></div></div>
+        {service.setup && <p className={styles.setup}>Configuración inicial: <strong>USD {service.setup}</strong><Pesos usd={Number(service.setup)} inline /> por única vez.</p>}
+        <RateNote />
         <div className={styles.actions}><a href={inquiry(service)} target="_blank" rel="noopener noreferrer">{service.consultation ? 'Coordinar mi consulta' : 'Quiero esta solución'} <ArrowUpRight size={21} aria-hidden="true" /></a><ShareService className={styles.share} slug={service.id} label={service.label} /></div>
+        {service.consultation && <Link className={styles.advisoryLink} href="/asesoramiento-digital">Elegí el tema de tu consulta ↗</Link>}
         <div className={styles.includes}><span>QUÉ INCLUYE</span><ul>{service.includes.map(item => <li key={item}><Check size={16} aria-hidden="true"/><span>{item}</span></li>)}</ul><p>{service.exclusions}</p></div>
       </div>
     </section>
@@ -75,7 +78,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
       <section className={styles.seoSection}>
         <span className={styles.seoKicker}>PREGUNTAS FRECUENTES</span><h2>Preguntas frecuentes sobre {service.label.toLowerCase()}</h2>
-        <div className={styles.seoFaq}>{seo.faq.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+        <div className={styles.seoFaq}>{seo.faq.map(([question,answer],index)=><details key={question}><summary>{question}</summary><p>{service.consultation && index === 0 ? <>USD {formatServicePrice(service.price)}<Pesos usd={service.price} inline /> por consulta.</> : answer}</p></details>)}</div>
       </section>
       <section className={styles.seoClosing}><div><span className={styles.seoKicker}>HABLEMOS DE TU PROYECTO</span><h2>{service.consultation ? '¿Qué querés resolver?' : '¿Lo hacemos realidad?'}</h2><p>Contanos qué necesitás y te ayudamos a definir los próximos pasos.</p></div><a href={inquiry(service)} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <ArrowUpRight size={20} aria-hidden="true"/></a></section>
     </article>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { Pesos, RateNote } from '@/components/duggled/pesos';
 import Link from 'next/link';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Plus } from 'lucide-react';
 import { contact } from '@/lib/content';
@@ -9,9 +10,11 @@ import styles from './service-showroom.module.css';
 import ShareService from './share-service';
 
 const number = (index: number) => String(index + 1).padStart(2, '0');
+const landingPrice = serviceCatalog.find(service => service.id === 'landing-qr')!.price;
+const corporatePrice = serviceCatalog.find(service => service.id === 'web-corporativa')!.price;
 const homeFaqs = [
   { category: 'SERVICIOS', question: '¿Qué servicios ofrecemos?', answer: 'Asesoramiento digital, diseño web, tiendas online, gestión de Google Ads y Meta Ads, y automatizaciones con inteligencia artificial. Podés contratar cada solución por separado o combinarlas.', image: '/faq/faq-servicios.webp' },
-  { category: 'INVERSIÓN', question: '¿Cuánto cuesta un proyecto?', answer: 'Las landing pages comienzan en USD 390 y las webs corporativas en USD 890. El presupuesto final depende del alcance. Además, todas las semanas tenemos ofertas y promociones con descuentos especiales: consultanos por las oportunidades disponibles.', image: '/faq/faq-inversion.webp' },
+  { category: 'INVERSIÓN', question: '¿Cuánto cuesta un proyecto?', answer: <>Las landing pages comienzan en USD {formatServicePrice(landingPrice)}<Pesos usd={landingPrice} inline /> y las webs corporativas en USD {formatServicePrice(corporatePrice)}<Pesos usd={corporatePrice} inline />. El presupuesto final depende del alcance.</>, image: '/faq/faq-inversion.webp' },
   { category: 'ALCANCE', question: '¿Trabajan en toda Argentina?', answer: 'Sí. Trabajamos de forma remota desde Buenos Aires con empresas, profesionales y emprendedores de todo el país.', image: '/faq/faq-alcance.webp' },
   { category: 'INTEGRACIÓN', question: '¿Podemos conectar todo?', answer: 'Sí. Podemos integrar sitios web, campañas publicitarias, formularios, WhatsApp y automatizaciones para que funcionen como un mismo sistema.', image: '/faq/faq-integracion.webp' },
   { category: 'PLAZOS', question: '¿Cuánto tiempo lleva?', answer: 'Una landing suele llevar entre 5 y 7 días hábiles y una web corporativa entre 10 y 15. Los plazos comienzan luego de acordar el alcance y recibir el contenido necesario.', image: '/faq/faq-plazos.webp' },
@@ -100,18 +103,19 @@ export default function ServiceShowroom() {
           <div className={styles.introAside}><p>¿Ya sabés qué necesitás?<br />Explorá las opciones para tu negocio.</p><span><ArrowDown size={16} aria-hidden="true" /> EXPLORÁ LAS SOLUCIONES</span></div>
         </div>
 
-        <Link className={styles.advisory} href={`/servicios/${advisory.id}`}>
+        <Link className={styles.advisory} href="/asesoramiento-digital">
           <span className={styles.advisoryArt} aria-hidden="true" style={{ backgroundImage: `url(${advisory.image})` }} />
           <div>
             <h3>{advisory.label}</h3>
             <p>Redes sociales, sitios web y emprendimientos digitales.</p>
           </div>
           <div className={styles.advisoryPrice}>
-            <strong>USD {formatServicePrice(advisory.price)}</strong> {advisory.unit}
+            <strong>USD {formatServicePrice(advisory.price)}</strong> {advisory.unit}<Pesos usd={advisory.price} />
           </div>
           <span className={styles.advisoryAction}>Ver asesoramiento <ArrowUpRight size={19} aria-hidden="true" /></span>
         </Link>
 
+        <RateNote />
         <div className={styles.tabs} ref={rail} role="tablist" aria-label="Elegí un servicio">
           {serviceCatalog.map((service, index) => (
             <button key={service.id} type="button" role="tab" id={`tab-${service.id}`} aria-controls={`panel-${service.id}`} aria-selected={active === index} tabIndex={active === index ? 0 : -1}
@@ -140,10 +144,10 @@ export default function ServiceShowroom() {
                   <h3>{service.title[0]}<br /><em>{service.title[1]}</em></h3>
                   <p className={styles.description}>{service.description}</p>
                   <div className={styles.commercial}>
-                    <div><span className={styles.metaLabel}>{service.setup ? 'HONORARIOS DESDE' : 'DESDE'}</span><p className={styles.price}><span>USD</span> {formatServicePrice(service.price)}</p><span className={styles.unit}>{service.unit}</span></div>
+                    <div><span className={styles.metaLabel}>{service.setup ? 'HONORARIOS DESDE' : 'DESDE'}</span><p className={styles.price}><span>USD</span> {formatServicePrice(service.price)}</p><Pesos usd={service.price} /><span className={styles.unit}>{service.unit}</span></div>
                     <div className={styles.deadline}><span className={styles.metaLabel}>{service.setup ? 'PUESTA EN MARCHA' : 'ENTREGA ESTIMADA'}</span><strong>{service.deadline}</strong><span className={styles.unit}>{service.setup ? '+ gestión continua' : 'implementación por única vez'}</span></div>
                   </div>
-                  {service.setup && <p className={styles.setup}>Configuración inicial: <strong>USD {service.setup}</strong> por única vez.</p>}
+                  {service.setup && <p className={styles.setup}>Configuración inicial: <strong>USD {service.setup}</strong><Pesos usd={Number(service.setup)} inline /> por única vez.</p>}
                   <div className={styles.actions}><a className={styles.cta} href={inquiry(service.label)} target="_blank" rel="noopener noreferrer">Quiero esta solución <ArrowUpRight size={21} aria-hidden="true" /></a><ShareService className={styles.shareButton} slug={service.id} label={service.label} /></div>
                   <details className={styles.scope}>
                     <summary>Qué incluye y qué cotizamos aparte <Plus size={19} aria-hidden="true" /></summary>
@@ -172,10 +176,10 @@ export default function ServiceShowroom() {
                 <h3>{service.title[0]}<br /><em>{service.title[1]}</em></h3>
                 <p className={styles.description}>{service.description}</p>
                 <div className={styles.commercial}>
-                  <div><span className={styles.metaLabel}>{service.setup ? 'HONORARIOS DESDE' : 'DESDE'}</span><p className={styles.price}><span>USD</span> {formatServicePrice(service.price)}</p><span className={styles.unit}>{service.unit}</span></div>
+                  <div><span className={styles.metaLabel}>{service.setup ? 'HONORARIOS DESDE' : 'DESDE'}</span><p className={styles.price}><span>USD</span> {formatServicePrice(service.price)}</p><Pesos usd={service.price} /><span className={styles.unit}>{service.unit}</span></div>
                   <div className={styles.deadline}><span className={styles.metaLabel}>{service.setup ? 'PUESTA EN MARCHA' : 'ENTREGA ESTIMADA'}</span><strong>{service.deadline}</strong><span className={styles.unit}>{service.setup ? '+ gestión continua' : 'implementación por única vez'}</span></div>
                 </div>
-                {service.setup && <p className={styles.setup}>Configuración inicial: <strong>USD {service.setup}</strong> por única vez.</p>}
+                {service.setup && <p className={styles.setup}>Configuración inicial: <strong>USD {service.setup}</strong><Pesos usd={Number(service.setup)} inline /> por única vez.</p>}
                 <div className={styles.actions}><a className={styles.cta} href={inquiry(service.label)} target="_blank" rel="noopener noreferrer">Quiero esta solución <ArrowUpRight size={21} aria-hidden="true" /></a><ShareService className={styles.shareButton} slug={service.id} label={service.label} /></div>
               </div>
             </article>

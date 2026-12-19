@@ -140,3 +140,6 @@
   .advisoryArt { display: block; width: min(100%, 270px); justify-self: center }
   .advisoryPrice strong { display: inline; margin-right: 4px }
 }
+
+.advisory { margin-bottom: 0 }
+@media(min-width:901px) and (max-width:1050px) { .advisory { grid-template-columns: 1fr auto auto } .advisoryArt { display: none } }

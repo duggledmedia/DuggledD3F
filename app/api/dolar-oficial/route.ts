@@ -10,7 +10,7 @@ export async function GET() {
       headers: { Accept: 'application/json', 'User-Agent': 'Duggled/1.0 (+https://www.duggled.com.ar/)', 'Accept-Language': 'es-AR,es;q=0.9' },
       signal: AbortSignal.timeout(6500),
     });
-    if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + response.headers.get('content-type') + ' ' + response.headers.get('access-control-allow-origin') + ' ' + (await response.text()).match(/<title[^>]*>([^<]{1,100})/i)?.[1]);
+    if (!response.ok) throw new Error('HTTP ' + response.status);
     const rate = parseAmbito(await response.json());
     if (!rate) throw new Error('Formato no reconocido');
     return Response.json(rate, { headers: {

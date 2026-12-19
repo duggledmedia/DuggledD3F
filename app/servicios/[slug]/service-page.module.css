@@ -9,3 +9,5 @@
 .visual[data-consultation="true"] { display: grid; align-items: center; padding: 50px 0 24px; aspect-ratio: auto }
 .visual[data-consultation="true"] img { height: auto; object-fit: contain }
 .visual[data-consultation="true"]::after { display: none }
+
+.advisoryLink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 14px; color: #ff986d; text-decoration: underline; text-underline-offset: 4px }

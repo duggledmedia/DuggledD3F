@@ -1,3 +1,4 @@
+import { Pesos, RateNote } from '@/components/duggled/pesos';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { contact } from '@/lib/content';
@@ -35,12 +36,13 @@ export default function ServiciosPage() {
         <span className={styles.kicker}>SERVICIOS DUGGLED · ARGENTINA</span>
         <h1>Diseño web y marketing digital para pymes</h1>
         <p className={styles.lead}>Desde Buenos Aires trabajamos con negocios de todo el país. Compará qué incluye cada servicio, cuánto cuesta y en qué plazo puede estar listo.</p>
+        <RateNote />
         <section>
           <h2><Link href={`/servicios/${advisory.id}`}>{advisory.label}</Link></h2>
           <p>Asesoramiento para redes sociales, sitios web y emprendimientos digitales.</p>
           <p>{advisory.description}</p>
-          <p><strong>USD {formatServicePrice(advisory.price)}</strong> {advisory.unit}.</p>
-          <Link className={styles.cta} href={`/servicios/${advisory.id}`}>Ver qué incluye ↗</Link>
+          <p><strong>USD {formatServicePrice(advisory.price)}</strong> {advisory.unit}<Pesos usd={advisory.price} /></p>
+          <Link className={styles.cta} href="/asesoramiento-digital">Explorar el asesoramiento ↗</Link>
         </section>
         {groups.map(group => (
           <section key={group.title}>
@@ -53,8 +55,9 @@ export default function ServiciosPage() {
                   <div key={id}>
                     <h3><Link href={`/servicios/${id}`}>{service.label}</Link></h3>
                     <p>{service.description}</p>
-                    <p><strong>Desde USD {formatServicePrice(service.price)}</strong> {service.unit} · {service.setup ? 'Puesta en marcha: ' : 'Entrega: '}{service.deadline}.</p>
-                    {service.setup && <p>Configuración inicial: USD {service.setup} por única vez.</p>}
+                    <p><strong>Desde USD {formatServicePrice(service.price)}</strong> {service.unit}<Pesos usd={service.price} /></p>
+                    <p>{service.setup ? 'Puesta en marcha: ' : 'Entrega: '}{service.deadline}.</p>
+                    {service.setup && <p>Configuración inicial: USD {service.setup} por única vez.<Pesos usd={Number(service.setup)} /></p>}
                   </div>
                 );
               })}

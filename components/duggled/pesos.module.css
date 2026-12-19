@@ -1,0 +1,13 @@
+.amount, .inline {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.45;
+  color: #ff986d;
+}
+.amount { display: block; font-size: clamp(13px, 1.1vw, 16px); margin-top: 5px }
+.inline { font-size: inherit }
+.note { display: flex; gap: 4px 14px; flex-wrap: wrap; align-items: baseline; color: #bfc1b7; font-size: 12px; line-height: 1.55; margin: 16px 0 21px; letter-spacing: normal }
+.note a { color: #ff986d; text-decoration: underline; text-underline-offset: 3px }
+.note div { font-variant-numeric: tabular-nums }
