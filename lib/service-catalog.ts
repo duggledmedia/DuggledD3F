@@ -12,12 +12,13 @@ export type ServiceProduct = {
   includes: string[];
   exclusions: string;
   setup?: string;
+  consultation?: boolean;
 };
 
 const servicePriceFormatter = new Intl.NumberFormat('es-AR', { useGrouping: 'always', maximumFractionDigits: 2 });
 export const formatServicePrice = (amount: number) => servicePriceFormatter.format(amount);
 
-export const serviceCatalog: ServiceProduct[] = [
+export const projectServices: ServiceProduct[] = [
   {
     id: 'landing-qr', label: 'Landing + QR', category: 'PRESENCIA DIGITAL',
     title: ['Una buena impresión.', 'A un escaneo.'],
@@ -91,3 +92,21 @@ export const serviceCatalog: ServiceProduct[] = [
     exclusions: 'Inversión publicitaria y landing page aparte. Shopping, YouTube, Display y feeds se cotizan según alcance. Activación sujeta a revisión de Google.',
   },
 ];
+
+
+export const advisory: ServiceProduct = {
+  id: 'asesoramiento-digital', label: 'Asesoramiento digital', category: 'CONSULTA PERSONALIZADA',
+  title: ['¿Por dónde', 'empiezo?'],
+  description: '¿Te conviene mejorar tu web, cambiar lo que publicás en redes o probar tu idea antes de invertir? Revisamos tu caso y definimos qué hacer primero.',
+  price: 65, unit: 'por consulta', deadline: 'A coordinar', consultation: true,
+  image: '/services/asesoramiento-digital.webp',
+  imageAlt: 'Asesoramiento digital de Duggled para redes sociales, sitios web y emprendimientos digitales. Un nudo naranja se transforma en una flecha.',
+  includes: [
+    'Revisión de tu idea, tus redes sociales o tu sitio web según lo que necesites resolver.',
+    'Respuestas a tus dudas y recomendaciones para tu negocio.',
+    'Próximos pasos ordenados según tus objetivos y recursos.',
+  ],
+  exclusions: 'El diseño, el desarrollo web y la gestión de redes o campañas se cotizan aparte.',
+};
+
+export const serviceCatalog: ServiceProduct[] = [...projectServices, advisory];

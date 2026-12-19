@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { contact } from '@/lib/content';
-import { formatServicePrice, serviceCatalog } from '@/lib/service-catalog';
+import { advisory, formatServicePrice, serviceCatalog } from '@/lib/service-catalog';
 import { siteOrigin } from '@/lib/site-url';
 import styles from '../automatizaciones/page.module.css';
 
 const title = 'Diseño web, tiendas online y publicidad digital | Duggled';
-const description = 'Compará los servicios de Duggled para pymes en Argentina: diseño web, tiendas online, Meta Ads, Google Ads y automatizaciones. Alcances, precios base y plazos.';
+const description = 'Compará los servicios de Duggled en Argentina: asesoramiento digital, diseño web, tiendas online, Meta Ads, Google Ads y automatizaciones. Precios y plazos.';
 const url = `${siteOrigin}/servicios`;
 
 export const metadata: Metadata = {
@@ -35,6 +35,13 @@ export default function ServiciosPage() {
         <span className={styles.kicker}>SERVICIOS DUGGLED · ARGENTINA</span>
         <h1>Diseño web y marketing digital para pymes</h1>
         <p className={styles.lead}>Desde Buenos Aires trabajamos con negocios de todo el país. Compará qué incluye cada servicio, cuánto cuesta y en qué plazo puede estar listo.</p>
+        <section>
+          <h2><Link href={`/servicios/${advisory.id}`}>{advisory.label}</Link></h2>
+          <p>Asesoramiento para redes sociales, sitios web y emprendimientos digitales.</p>
+          <p>{advisory.description}</p>
+          <p><strong>USD {formatServicePrice(advisory.price)}</strong> {advisory.unit}.</p>
+          <Link className={styles.cta} href={`/servicios/${advisory.id}`}>Ver qué incluye ↗</Link>
+        </section>
         {groups.map(group => (
           <section key={group.title}>
             <h2>{group.title}</h2>
@@ -62,7 +69,7 @@ export default function ServiciosPage() {
         <section>
           <h2>¿Por dónde conviene empezar?</h2>
           <p>Si todavía no tenés un lugar claro para recibir pedidos, empezá por la web. Si ya tenés una página que explica bien tu oferta, presentá esa oferta a más personas con una campaña y medí qué consultas llegan.</p>
-          <p>Los precios son base y los plazos se cuentan desde la aprobación del alcance y la entrega de contenidos y accesos.</p>
+          <p>Salvo el asesoramiento digital, los precios son de referencia. Los plazos se cuentan desde la aprobación del alcance y la entrega de contenidos y accesos.</p>
           <a className={styles.cta} href={contact} target="_blank" rel="noopener noreferrer">Contanos qué necesitás ↗</a>
         </section>
       </article>

@@ -4,13 +4,13 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Plus } from 'lucide-react';
 import { contact } from '@/lib/content';
-import { formatServicePrice, serviceCatalog } from '@/lib/service-catalog';
+import { advisory, formatServicePrice, projectServices as serviceCatalog } from '@/lib/service-catalog';
 import styles from './service-showroom.module.css';
 import ShareService from './share-service';
 
 const number = (index: number) => String(index + 1).padStart(2, '0');
 const homeFaqs = [
-  { category: 'SERVICIOS', question: '¿Qué servicios ofrecemos?', answer: 'Diseño web, tiendas online, gestión de Google Ads y Meta Ads, y automatizaciones con inteligencia artificial. Podés contratar cada solución por separado o combinarlas.', image: '/faq/faq-servicios.webp' },
+  { category: 'SERVICIOS', question: '¿Qué servicios ofrecemos?', answer: 'Asesoramiento digital, diseño web, tiendas online, gestión de Google Ads y Meta Ads, y automatizaciones con inteligencia artificial. Podés contratar cada solución por separado o combinarlas.', image: '/faq/faq-servicios.webp' },
   { category: 'INVERSIÓN', question: '¿Cuánto cuesta un proyecto?', answer: 'Las landing pages comienzan en USD 390 y las webs corporativas en USD 890. El presupuesto final depende del alcance. Además, todas las semanas tenemos ofertas y promociones con descuentos especiales: consultanos por las oportunidades disponibles.', image: '/faq/faq-inversion.webp' },
   { category: 'ALCANCE', question: '¿Trabajan en toda Argentina?', answer: 'Sí. Trabajamos de forma remota desde Buenos Aires con empresas, profesionales y emprendedores de todo el país.', image: '/faq/faq-alcance.webp' },
   { category: 'INTEGRACIÓN', question: '¿Podemos conectar todo?', answer: 'Sí. Podemos integrar sitios web, campañas publicitarias, formularios, WhatsApp y automatizaciones para que funcionen como un mismo sistema.', image: '/faq/faq-integracion.webp' },
@@ -97,8 +97,20 @@ export default function ServiceShowroom() {
         <div className={styles.topline}><span>01 / SOLUCIONES DUGGLED</span><span>DISEÑO + TECNOLOGÍA + ESTRATEGIA</span></div>
         <div className={styles.intro}>
           <h2 id="services-title">Tu próximo paso.<br /><em>Bien conectado.</em></h2>
-          <div className={styles.introAside}><p>Ocho formas de hacer avanzar tu negocio.<br />Encontrá la que necesitás hoy.</p><span><ArrowDown size={16} aria-hidden="true" /> EXPLORÁ LAS SOLUCIONES</span></div>
+          <div className={styles.introAside}><p>¿Ya sabés qué necesitás?<br />Explorá las opciones para tu negocio.</p><span><ArrowDown size={16} aria-hidden="true" /> EXPLORÁ LAS SOLUCIONES</span></div>
         </div>
+
+        <Link className={styles.advisory} href={`/servicios/${advisory.id}`}>
+          <span className={styles.advisoryArt} aria-hidden="true" style={{ backgroundImage: `url(${advisory.image})` }} />
+          <div>
+            <h3>{advisory.label}</h3>
+            <p>Redes sociales, sitios web y emprendimientos digitales.</p>
+          </div>
+          <div className={styles.advisoryPrice}>
+            <strong>USD {formatServicePrice(advisory.price)}</strong> {advisory.unit}
+          </div>
+          <span className={styles.advisoryAction}>Ver asesoramiento <ArrowUpRight size={19} aria-hidden="true" /></span>
+        </Link>
 
         <div className={styles.tabs} ref={rail} role="tablist" aria-label="Elegí un servicio">
           {serviceCatalog.map((service, index) => (
@@ -198,7 +210,7 @@ export default function ServiceShowroom() {
           </div>
           <div className={styles.faqFooter}><span>¿Te quedó alguna duda?</span><a href={contact} target="_blank" rel="noopener noreferrer">Hablemos <ArrowUpRight size={18} aria-hidden="true" /></a></div>
         </section>
-        <p className={styles.conditions}>Precios base en USD según el alcance indicado. Presupuesto final a confirmar. Los plazos comienzan con la aprobación del alcance y la entrega de contenidos y accesos; las aprobaciones de terceros pueden extenderlos. Mantenimiento y costos externos se cotizan aparte. Las imágenes son ilustrativas.</p>
+        <p className={styles.conditions}>El asesoramiento tiene un valor fijo por consulta. Para los demás servicios, los precios son de referencia y se confirman según el alcance. Los plazos comienzan con la aprobación del alcance y la entrega de contenidos y accesos; las aprobaciones de terceros pueden extenderlos. Mantenimiento y costos externos se cotizan aparte. Las imágenes son ilustrativas.</p>
       </div>
     </section>
   );

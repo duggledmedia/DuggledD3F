@@ -112,3 +112,31 @@
 .faqFooter a svg{color:var(--service-orange)}
 @media(max-width:760px){.faqSection{padding-bottom:35px}.faqGrid{grid-template-columns:1fr;gap:10px}.faqSummary{height:135px}.faqQuestion{font-size:21px}.faqContent{padding:16px 18px}.faqAnswer{padding:15px 18px 18px}}
 @media(prefers-reduced-motion:reduce){.faqCard,.faqImage,.faqTop svg{transition:none!important}}
+
+.advisory {
+  display: grid;
+  grid-template-columns: minmax(125px, 18%) 1fr auto auto;
+  align-items: center;
+  gap: clamp(16px, 2vw, 34px);
+  margin-bottom: 28px;
+  padding: 18px clamp(18px, 2vw, 32px);
+  background: #0b0c0a;
+  border: 1px solid #ffffff30;
+  border-radius: 8px;
+}
+.advisory:hover, .advisory:focus-visible { border-color: var(--service-orange) }
+.advisoryArt { aspect-ratio: 2.15; background: center 64.5% / 100% auto no-repeat }
+.advisory h3 { font-size: clamp(22px, 2.3vw, 35px); letter-spacing: -.045em; font-weight: 600 }
+.advisory p, .advisoryPrice { font-size: 14px; line-height: 1.5; color: #c7c7bc }
+.advisory p { margin-top: 6px }
+.advisoryPrice strong { display: block; font-size: 24px; color: var(--service-white); letter-spacing: -.04em }
+.advisoryAction { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--service-orange); color: #10110f; font-weight: 600; font-size: 13px; border-radius: 4px }
+@media (max-width: 900px) {
+  .advisory { grid-template-columns: 1fr auto auto }
+  .advisoryArt { display: none }
+}
+@media (max-width: 650px) {
+  .advisory { grid-template-columns: 1fr; gap: 14px; padding: 20px }
+  .advisoryArt { display: block; width: min(100%, 270px); justify-self: center }
+  .advisoryPrice strong { display: inline; margin-right: 4px }
+}
