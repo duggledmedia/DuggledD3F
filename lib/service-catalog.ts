@@ -99,7 +99,7 @@ export const advisory: ServiceProduct = {
   title: ['¿Por dónde', 'empiezo?'],
   description: '¿Te conviene mejorar tu web, cambiar lo que publicás en redes o probar tu idea antes de invertir? Revisamos tu caso y definimos qué hacer primero.',
   price: 55, unit: 'por consulta', deadline: 'A coordinar', consultation: true,
-  image: '/services/asesoramiento-digital.webp?v=7f17ade0',
+  image: '/services/asesoramiento-digital-7f17ade0.webp',
   imageAlt: 'Asesoramiento digital de Duggled para redes sociales, sitios web y emprendimientos digitales. Un nudo naranja se transforma en una flecha.',
   includes: [
     'Revisión de tu idea, tus redes sociales o tu sitio web según lo que necesites resolver.',
