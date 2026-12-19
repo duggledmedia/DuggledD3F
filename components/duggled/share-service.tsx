@@ -11,7 +11,7 @@ export default function ShareService({ slug, label, className }: Props) {
 
   async function share() {
     // A fresh share URL avoids reusing previews cached before the image fix.
-    const url = `${siteOrigin}/servicios/${slug}?share=2`;
+    const url = `${siteOrigin}/servicios/${slug}?share=${slug === 'asesoramiento-digital' ? 3 : 2}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: `${label} | Duggled`, text: `${label}, una solución de Duggled para hacer avanzar tu negocio.`, url });

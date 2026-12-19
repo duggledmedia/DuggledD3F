@@ -12,7 +12,7 @@ import styles from './page.module.css';
 const title = 'Asesoramiento digital para tu negocio | Duggled';
 const description = '¿Qué conviene hacer primero? Revisamos tus redes, tu sitio web o tu idea de negocio y definimos los próximos pasos en una consulta personalizada.';
 const url = siteOrigin + '/asesoramiento-digital';
-const image = siteOrigin + '/services-og/' + advisory.id + '.jpg';
+const image = siteOrigin + '/services-og/' + advisory.id + '.jpg?v=a6d64a2f';
 const seo = serviceSeo[advisory.id];
 export const metadata: Metadata = {
   title, description, alternates: { canonical: url },

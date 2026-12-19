@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = serviceCatalog.find(item => item.id === slug);
   if (!service) return {};
   const url = `${siteOrigin}/servicios/${service.id}`;
-  const image = `${siteOrigin}/services-og/${service.id}.jpg`;
+  const image = `${siteOrigin}/services-og/${service.id}.jpg${service.consultation ? '?v=a6d64a2f' : ''}`;
   const seo = serviceSeo[service.id];
   const title = `${seo.keyword} | Duggled`;
   return {
