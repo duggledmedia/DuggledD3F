@@ -125,7 +125,7 @@ export default function Hero() {
     node.style.setProperty('--lens-x', (50 + x * 63) + '%');
     node.style.setProperty('--lens-y', (50 + y * 50) + '%');
     node.style.setProperty('--tilt', (x * 25) + 'deg');
-    setHover(true);
+    if (!hover) setHover(true);
   }
   function leave() {
     renderState.current.x = renderState.current.y = 0;
@@ -176,14 +176,14 @@ export default function Hero() {
           <a className={styles.all} href="#servicios">Ver servicios <ArrowDown size={16} aria-hidden="true"/></a>
         </div>
       </div>
-      <button type="button" className={styles.visual} data-slide={index} data-hover={hover} data-open={open}
+      <button type="button" className={styles.visual} data-slide={index} data-rest={stopped || !visible} data-hover={hover} data-open={open}
         aria-label={(open ? 'Ocultar' : 'Descubrir') + ' la imagen de ' + slide.service.label} aria-pressed={open}
         onPointerEnter={move} onPointerMove={move} onPointerLeave={leave}
         onClick={() => { setOpen(!open); leave(); }}>
         <span className={styles.light} />
         <span className={styles.model} data-sculpture="" aria-hidden="true">
           <span className={styles.fallback} key={slide.step}>{Array.from({length: 13}, (_, i) =>
-            <i key={i} style={{ transform: 'translateZ(' + (i * 3 - 18) + 'px)' }} />)}</span>
+            <i key={i} style={{ transform: 'translateZ(' + (i * 4 - 24) + 'px)' }} />)}</span>
         </span>
         <span className={styles.aperture} aria-hidden="true">
           <span className={styles.art} key={slide.service.id} style={{backgroundImage: 'url("' + slide.service.image + '")'}}/>
