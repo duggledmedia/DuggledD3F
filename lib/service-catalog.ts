@@ -109,4 +109,6 @@ export const advisory: ServiceProduct = {
   exclusions: 'El diseño, el desarrollo web y la gestión de redes o campañas se cotizan aparte.',
 };
 
+export const advisoryOffer = `Videollamada de 45 minutos + una guía con próximos pasos para tu negocio. Si después contratás un servicio de Duggled, te descontamos los USD ${formatServicePrice(advisory.price)} del total.`;
+
 export const serviceCatalog: ServiceProduct[] = [...projectServices, advisory];

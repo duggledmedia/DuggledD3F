@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import ShareService from '@/components/duggled/share-service';
 import { contact } from '@/lib/content';
-import { formatServicePrice, projectServices, serviceCatalog, type ServiceProduct } from '@/lib/service-catalog';
+import { advisoryOffer, formatServicePrice, projectServices, serviceCatalog, type ServiceProduct } from '@/lib/service-catalog';
 import { serviceSeo } from '@/lib/service-seo';
 import { siteOrigin } from '@/lib/site-url';
 import styles from './service-page.module.css';
@@ -57,6 +57,7 @@ export default async function ServicePage({ params }: Props) {
         <div className={styles.commercial}><div><span>{service.consultation ? 'VALOR' : 'DESDE'}</span><strong><small>USD</small> {formatServicePrice(service.price)}</strong><Pesos usd={service.price} /><p>{service.unit}</p></div><div><span>{service.consultation ? 'FECHA Y HORA' : service.setup ? 'PUESTA EN MARCHA' : 'ENTREGA ESTIMADA'}</span><strong className={styles.deadline}>{service.deadline}</strong><p>{service.consultation ? 'por WhatsApp' : service.setup ? '+ gestión continua' : 'implementación por única vez'}</p></div></div>
         {service.setup && <p className={styles.setup}>Configuración inicial: <strong>USD {service.setup}</strong><Pesos usd={Number(service.setup)} inline /> por única vez.</p>}
         <RateNote />
+        {service.consultation && <p className={styles.description}>{advisoryOffer}</p>}
         <div className={styles.actions}><a href={inquiry(service)} target="_blank" rel="noopener noreferrer">{service.consultation ? 'Coordinar mi consulta' : 'Quiero esta solución'} <ArrowUpRight size={21} aria-hidden="true" /></a><ShareService className={styles.share} slug={service.id} label={service.label} /></div>
         {service.consultation && <Link className={styles.advisoryLink} href="/asesoramiento-digital">Elegí el tema de tu consulta ↗</Link>}
         <div className={styles.includes}><span>QUÉ INCLUYE</span><ul>{service.includes.map(item => <li key={item}><Check size={16} aria-hidden="true"/><span>{item}</span></li>)}</ul><p>{service.exclusions}</p></div>

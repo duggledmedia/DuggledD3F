@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { advisory, formatServicePrice } from '@/lib/service-catalog';
+import { advisory, advisoryOffer, formatServicePrice } from '@/lib/service-catalog';
 import { serviceSeo } from '@/lib/service-seo';
 import { siteOrigin } from '@/lib/site-url';
 import { contact } from '@/lib/content';
@@ -41,6 +41,7 @@ export default function AdvisoryLanding() {
           <div className={styles.art} aria-hidden="true" style={{ backgroundImage: `url(${advisory.image})` }} />
           <div className={styles.cost}>
             <div><strong>USD {formatServicePrice(advisory.price)}</strong> {advisory.unit}<Pesos usd={advisory.price} /></div>
+            <p className={styles.small} style={{ flexBasis: '100%', marginTop: 0 }}>{advisoryOffer}</p>
             <a className={styles.cta} href={whatsapp.href} target="_blank" rel="noopener noreferrer">Coordinar por WhatsApp <ArrowUpRight size={19} /></a>
           </div>
           <RateNote />
