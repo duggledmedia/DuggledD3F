@@ -58,3 +58,11 @@ footer{background:#0c0e0a;border-color:#2e3526;color:#e8ecdf}.button{background:
 
 /* Timeline enters only after the cinematic hero has released the viewport. */
 .section-timeline:not(.is-visible){opacity:0;visibility:hidden;pointer-events:none}.section-timeline.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+
+/* Align the contact control with the carousel signature while at the top. */
+.header.contact-glass.hero-contact { right:max(var(--space), (100vw - 1570px)/2); top:22px; width:154px; height:51px }
+@media(max-width:760px) {
+  .header.contact-glass.hero-contact { top:16px; right:6vw; width:128px; height:44px; padding:0 12px }
+  .header.contact-glass.hero-contact .header-cta { font-size:14px; gap:9px }
+}
+.skip-link:focus { color:#10110f; background:#ff713e }

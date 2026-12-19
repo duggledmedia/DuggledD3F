@@ -1,82 +1,216 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import GlassLens from '@/components/duggled/glass-lens';
-import { Progress } from '@/components/ui/progress';
-import { contact } from '@/lib/content';
-import { startNarrative } from '@/lib/narrative';
+import Link from 'next/link';
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, MousePointer2, Pause, Play, X } from 'lucide-react';
+import { advisory, projectServices } from '@/lib/service-catalog';
+import styles from './hero.module.css';
 
-const story = [
-  { label: 'Idea', lines: ['Una idea.', 'Todo por conectar.'], text: 'Tu negocio tiene algo para contar. Empezamos por encontrar su forma.', progress: .075 },
-  { label: 'Diseño', lines: ['Se ve bien.', 'Se siente mejor.'], text: 'Identidad, diseño web y una experiencia pensada desde el primer toque.', progress: .24 },
-  { label: 'Alcance', lines: ['Que te encuentren.', 'Que te elijan.'], text: 'Tu propuesta frente a las personas correctas. Con búsqueda, contenido y campañas.', progress: .44 },
-  { label: 'Conexión', lines: ['Cada consulta.', 'Un próximo paso.'], text: 'Conectamos conversaciones, seguimiento y herramientas para ordenar el trabajo.', progress: .64 },
-  { label: 'Negocio', lines: ['Del caos', 'al orden.'], text: 'Diseño, marketing y tecnología. Cada pieza trabajando con el mismo propósito.', progress: .94 },
+function project(id: string) {
+  const item = projectServices.find(service => service.id === id)!;
+  return { ...item, url: '/servicios/' + item.id };
+}
+
+const slides = [
+  { step: 'Idea', lines: ['Del caos', 'al orden.'], service: { ...advisory, url: '/asesoramiento-digital' },
+    text: '¿Tenés una idea y no sabés por dónde arrancar? Definimos juntos qué hacer primero.' },
+  { step: 'Diseño', lines: ['Tu idea', 'toma forma.'], service: project('web-corporativa'),
+    text: 'Diseñamos una web que muestra lo que hacés y le da a tu cliente un camino claro para contactarte.' },
+  { step: 'Alcance', lines: ['Que te vean.', 'Que te elijan.'], service: project('meta-ads'),
+    text: 'Con anuncios en Instagram y Facebook, llevamos tu propuesta a quienes podrían convertirse en clientes.' },
+  { step: 'Conexión', lines: ['De la consulta', 'al turno.'], service: project('web-agenda'),
+    text: 'Tus clientes eligen el día y la hora desde tu web. La confirmación les llega automáticamente.' },
+  { step: 'Negocio', lines: ['De la vidriera', 'al carrito.'], service: project('tienda-online'),
+    text: 'Conectamos tu catálogo, los pagos y los envíos para que tus clientes puedan comprar en un solo lugar.' },
 ];
+const number = (i: number) => String(i + 1).padStart(2, '0');
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
-  const [loading, setLoading] = useState({ progress: 0, ready: false });
+  const progress = useRef<HTMLSpanElement>(null);
+  const renderState = useRef({ index: 0, x: 0, y: 0, visible: true, reduced: false, paused: false, direction: 1 });
+  const swipe = useRef<{x:number; y:number} | null>(null);
+  const blockClick = useRef(false);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [hover, setHover] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [reading, setReading] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [autoOverride, setAutoOverride] = useState(false);
+  const slide = slides[index];
+  const stopped = paused || (reduced && !autoOverride);
+  const playing = visible && !stopped && !hover && !open && !reading;
+
   useEffect(() => {
-    if (!root.current) return;
-    return startNarrative(root.current, (progress, ready) => setLoading({ progress, ready }));
+    const section = root.current!;
+    const state = renderState.current;
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    let inView = true;
+    const motion = () => {
+      state.reduced = media.matches;
+      setReduced(media.matches);
+      setAutoOverride(false);
+    };
+    const visibility = () => {
+      state.visible = inView && !document.hidden;
+      setVisible(state.visible);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      visibility();
+    }, {threshold: 0});
+    observer.observe(section);
+    motion();
+    visibility();
+    document.addEventListener('visibilitychange', visibility);
+    media.addEventListener('change', motion);
+
+    let disposed = false;
+    let dispose: (() => void) | undefined;
+    const host = section.querySelector<HTMLElement>('[data-sculpture]')!;
+    import('@/lib/hero-sculpture').then(({ mountSculpture }) => {
+      if (!disposed) dispose = mountSculpture(host, state);
+    }).catch(() => { /* The layered CSS mark remains interactive without WebGL. */ });
+    return () => {
+      disposed = true;
+      dispose?.();
+      observer.disconnect();
+      media.removeEventListener('change', motion);
+      document.removeEventListener('visibilitychange', visibility);
+    };
   }, []);
 
-  function goToChapter(progress: number, index: number) {
-    const section = root.current;
-    if (!section) return;
-    const mobileStops = [.18, .36, .54, .72, .9];
-    const destination = window.matchMedia('(max-width: 699px)').matches ? mobileStops[index] : progress;
-    window.scrollTo({ top: section.offsetTop + destination * (section.offsetHeight - window.innerHeight), behavior: 'smooth' });
+  useEffect(() => { renderState.current.paused = stopped; }, [stopped]);
+
+  function select(next: number, manual = true) {
+    renderState.current.direction = next < index ? -1 : 1;
+    const target = (next + slides.length) % slides.length;
+    renderState.current.index = target;
+    setIndex(target);
+    setOpen(false);
+    setHover(false);
+    setReading(false);
+    if (manual) setPaused(true);
   }
 
-  return (
-    <section className="narrative cinema" id="inicio" ref={root} data-ready={loading.ready} aria-label="De una idea a un negocio conectado">
-      <GlassLens id="cta-lens" target=".cinema-cta" />
-      <noscript><style>{`.site-preloader,.intro-brand,.intro-curtain,.hero-story-nav,.cinema-world,.cinema-fallback{display:none!important}.cinema{height:auto!important}.cinema-stage{position:relative!important;height:auto!important;min-height:0!important}.cinema-copy{position:relative!important;display:grid!important;gap:45px!important;padding:30px 0!important}.cinema-chapter{position:static!important;transform:none!important;opacity:1!important;visibility:visible!important}.hero-eyebrow,.header,.fixed-studio{visibility:visible!important;opacity:1!important}.cinema .cinema-copy{visibility:visible!important}`}</style></noscript>
-      <div className="hero-sticky cinema-stage">
-        <div className={`site-preloader${loading.ready ? ' is-complete' : ''}`} aria-hidden={loading.ready}>
-          <div className="loader-signature"><span className="brand-mark" aria-hidden="true" /><span>duggled<span className="loader-dot">.</span></span></div>
-          <span className="loader-caption">CONECTANDO LAS PIEZAS</span>
-          <Progress className="preloader-bar" value={loading.progress} aria-label="Cargando experiencia" />
-          <span className="preloader-percent">{Math.round(loading.progress)}%</span>
+  // Keep the elapsed fraction when the visitor is reading or the tab is hidden.
+  const elapsed = useRef(0);
+  useEffect(() => { elapsed.current = 0; }, [index]);
+  useEffect(() => {
+    if (!playing) return;
+    let start = performance.now();
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      elapsed.current += Math.min(250, now - start);
+      start = now;
+      if (progress.current) progress.current.style.transform = 'scaleX(' + Math.min(1, elapsed.current / 8000) + ')';
+      if (elapsed.current >= 8000) {
+        window.clearInterval(timer);
+        select(index + 1, false);
+      }
+    }, 50);
+    return () => window.clearInterval(timer);
+  }, [index, playing]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function move(event: PointerEvent<HTMLButtonElement>) {
+    if (event.pointerType === 'touch') return;
+    const node = event.currentTarget;
+    const bounds = node.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    renderState.current.x = x;
+    renderState.current.y = y;
+    node.style.setProperty('--lens-x', (50 + x * 63) + '%');
+    node.style.setProperty('--lens-y', (50 + y * 50) + '%');
+    node.style.setProperty('--tilt', (x * 25) + 'deg');
+    setHover(true);
+  }
+  function leave() {
+    renderState.current.x = renderState.current.y = 0;
+    setHover(false);
+  }
+  function keys(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === 'Escape') { setOpen(false); leave(); return; }
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    select(index + (event.key === 'ArrowRight' ? 1 : -1));
+  }
+
+  return <section id="inicio" className={styles.hero} ref={root} aria-label="Servicios de Duggled" aria-roledescription="carrusel"
+    onKeyDown={keys}
+    onFocus={event => { if (event.target.matches(':focus-visible') && !event.target.hasAttribute('data-play')) setPaused(true); }}
+    onPointerDown={event => {
+      blockClick.current = false;
+      if (event.pointerType === 'touch') swipe.current = {x:event.clientX, y:event.clientY};
+    }}
+    onPointerCancel={() => { swipe.current = null; }}
+    onPointerUp={event => {
+      if (!swipe.current) return;
+      const dx = event.clientX - swipe.current.x, dy = event.clientY - swipe.current.y;
+      swipe.current = null;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        blockClick.current = true;
+        select(index + (dx < 0 ? 1 : -1));
+      }
+    }}
+    onClickCapture={event => {
+      if (blockClick.current && event.detail !== 0) { event.preventDefault(); event.stopPropagation(); blockClick.current = false; }
+    }}>
+    <div className={styles.top}>
+      <a href="#inicio" className={styles.signature} aria-label="Duggled, inicio"><span className="brand-mark" />duggled.</a>
+      <nav aria-label="Secciones principales"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#nosotros">Nosotros</a></nav>
+    </div>
+    <div className={styles.stage}>
+      <div className={styles.copy} aria-live={stopped ? 'polite' : 'off'} aria-atomic="true">
+        <div key={slide.step} className={styles.words}>
+          <p className={styles.eyebrow}><span />{number(index)} &nbsp;/&nbsp; {slide.step}</p>
+          <h1 className={index > 1 ? styles.long : undefined}>{slide.lines[0]}<br/><em>{slide.lines[1]}</em></h1>
+          <p className={styles.summary}>{slide.text}</p>
         </div>
-        <div className="intro-curtain" aria-hidden="true" />
-        <div className="cinema-world" aria-hidden="true" />
-        <div className="hero-atmosphere" aria-hidden="true" />
-        <div className="cinema-fallback" aria-hidden="true">
-          <div className="fallback-orbit">
-            <span className="fallback-ring fallback-ring-a" />
-            <span className="fallback-ring fallback-ring-b" />
-            <span className="fallback-mark" />
-            <i className="fallback-node fallback-node-a" />
-            <i className="fallback-node fallback-node-b" />
-            <i className="fallback-node fallback-node-c" />
-          </div>
-          <p><span>DISEÑO</span><span>MARKETING</span><span>TECNOLOGÍA</span></p>
+        <div className={styles.actions}>
+          <Link className={styles.action} href={slide.service.url} onMouseEnter={() => setReading(true)} onMouseLeave={() => setReading(false)}>
+            {slide.service.label}<ArrowUpRight size={21} aria-hidden="true"/>
+          </Link>
+          <a className={styles.all} href="#servicios">Ver servicios <ArrowDown size={16} aria-hidden="true"/></a>
         </div>
-        <div className="intro-brand">
-          <span className="intro-kicker">UNA IDEA ES SOLO EL COMIENZO.</span>
-          <div className="intro-word" aria-label="Duggled"><span className="intro-d" aria-hidden="true">D</span><span className="intro-letters">uggled<span className="intro-period">.</span></span></div>
-          <p className="intro-manifesto">Diseño que te distingue.<br />Conexiones que hacen avanzar tu negocio.</p>
-          <a className="intro-explore" href="#servicios">Explorá nuestras soluciones <ArrowUpRight size={18} aria-hidden="true" /></a>
-        </div>
-        <div className="cinema-copy">{story.map((chapter, index) => (
-          <div className={`cinema-chapter cinema-chapter-${index}`} key={chapter.label}>
-            <span className="chapter-tag">0{index + 1} <span>/</span> {chapter.label.toUpperCase()}</span>
-            {index === 0 ? <h1>{chapter.lines[0]}<br /><em>{chapter.lines[1]}</em></h1> : <h2>{chapter.lines[0]}<br /><em>{chapter.lines[1]}</em></h2>}
-            <p>{chapter.text}</p>
-            {index === 4 && <a className="button cinema-cta" href={contact} target="_blank" rel="noopener noreferrer">Construyamos el tuyo <ArrowUpRight size={20} aria-hidden="true" /></a>}
-          </div>
-        ))}</div>
-        <div className="cinema-scroll-cue" aria-hidden="true"><span>SCROLL PARA CONECTAR</span><svg viewBox="0 0 32 44" fill="none"><path d="M5 9L16 20L27 9M5 23L16 34L27 23" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></div>
-        <nav className="hero-story-nav" aria-label="Etapas de la experiencia">
-          <div className="hero-story-track" aria-hidden="true"><span /></div>
-          {story.map((chapter, index) => <button key={chapter.label} type="button" data-story-step={index} onClick={() => goToChapter(chapter.progress, index)}><span>0{index + 1}</span><span>{chapter.label}</span></button>)}
-          <a href="#servicios" aria-label="Ir a las soluciones de Duggled"><ArrowDown size={18} aria-hidden="true" /></a>
-        </nav>
       </div>
-    </section>
-  );
+      <button type="button" className={styles.visual} data-slide={index} data-hover={hover} data-open={open}
+        aria-label={(open ? 'Ocultar' : 'Descubrir') + ' la imagen de ' + slide.service.label} aria-pressed={open}
+        onPointerEnter={move} onPointerMove={move} onPointerLeave={leave}
+        onClick={() => { setOpen(!open); leave(); }}>
+        <span className={styles.light} />
+        <span className={styles.model} data-sculpture="" aria-hidden="true">
+          <span className={styles.fallback} key={slide.step}>{Array.from({length: 13}, (_, i) =>
+            <i key={i} style={{ transform: 'translateZ(' + (i * 3 - 18) + 'px)' }} />)}</span>
+        </span>
+        <span className={styles.aperture} aria-hidden="true">
+          <span className={styles.art} key={slide.service.id} style={{backgroundImage: 'url("' + slide.service.image + '")'}}/>
+        </span>
+        <span className={styles.rim} />
+        <span className={styles.hint} aria-hidden="true">
+          {open ? <><X size={15}/> Volver a la D</> : hover ? <><MousePointer2 size={15}/> Clic para ver más</> :
+            <><MousePointer2 size={15}/><span>Explorá la D</span></>}
+        </span>
+      </button>
+    </div>
+    <div className={styles.bottom}>
+      <nav className={styles.steps} aria-label="Etapas">
+        {slides.map((item,i) => <button type="button" key={item.step} aria-label={item.step + ' · ' + item.service.label}
+          onClick={() => select(i)} aria-current={index===i ? 'step' : undefined}>
+          <span className={styles.track}>{i===index && <span ref={progress}/>}</span>
+          <span className={styles.count}>{number(i)}</span>{item.step}
+        </button>)}
+      </nav>
+      <div className={styles.controls}>
+        <button type="button" data-play="" aria-label={stopped ? 'Reproducir carrusel' : 'Pausar carrusel'}
+          onClick={() => { setAutoOverride(true); setPaused(!stopped); setOpen(false); leave(); }}>
+          {stopped ? <Play size={16} fill="currentColor"/> : <Pause size={15} fill="currentColor"/>}
+        </button>
+        <button type="button" aria-label="Etapa anterior" onClick={() => select(index - 1)}><ArrowLeft size={21}/></button>
+        <button type="button" aria-label="Etapa siguiente" onClick={() => select(index + 1)}><ArrowRight size={21}/></button>
+      </div>
+    </div>
+  </section>;
 }
