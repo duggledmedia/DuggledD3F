@@ -11,3 +11,8 @@
 .visual[data-consultation="true"]::after { display: none }
 
 .advisoryLink { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 14px; color: #ff986d; text-decoration: underline; text-underline-offset: 4px }
+.visual[data-photo=true]{display:grid;align-items:center;aspect-ratio:auto;padding:46px 0 0}
+.visual[data-photo=true] img{width:100%;height:auto;object-fit:contain}
+.visual:not([data-photo]):not([data-consultation]){display:grid;align-items:center}.visual:not([data-photo]):not([data-consultation]) img{height:auto;clip-path:inset(9% 0 0)}
+.content,.seoSection{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.visual[data-photo=true] img{aspect-ratio:1.45;object-fit:cover}.visual:not([data-photo]):not([data-consultation]){aspect-ratio:auto}}

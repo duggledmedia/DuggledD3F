@@ -12,6 +12,8 @@ export type ServiceProduct = {
   includes: string[];
   exclusions: string;
   setup?: string;
+  setupFrom?: boolean;
+  photo?: boolean;
   consultation?: boolean;
 };
 
@@ -90,6 +92,234 @@ export const projectServices: ServiceProduct[] = [
     image: '/services/google-ads.webp', imageAlt: 'Concepto de anuncio de búsqueda con una lupa naranja.',
     includes: ['Una cuenta y hasta 3 campañas de búsqueda.', 'Palabras clave, términos negativos, anuncios y conversiones básicas.', 'Revisión semanal de consultas, pujas y presupuesto; informe mensual.'],
     exclusions: 'Inversión publicitaria y landing page aparte. Shopping, YouTube, Display y feeds se cotizan según alcance. Activación sujeta a revisión de Google.',
+  },
+  {
+    id: 'direccion-creativa',
+    label: 'Dirección creativa publicitaria',
+    category: 'ESTRATEGIA + META ADS',
+    title: [
+      '¿Qué anuncio',
+      'trae compradores?'
+    ],
+    description: 'Probamos distintas formas de contar la misma oferta. Con los resultados de cada semana elegimos qué anuncio sostener, ajustar o dejar de pagar.',
+    price: 500,
+    unit: 'por mes',
+    deadline: 'A coordinar',
+    image: '/services/direccion-creativa.webp',
+    imageAlt: 'Claqueta y fotografías de producto para una campaña.',
+    includes: [
+      'Revisión de competidores, oferta y públicos de una cuenta de Meta Ads.',
+      'Guiones y edición de 8 a 12 variantes mensuales con material disponible.',
+      'Gestión de pauta, revisión semanal e informe de consultas y ventas registradas.'
+    ],
+    exclusions: 'Inversión publicitaria, rodaje y contratación de talentos aparte. La medición de ventas requiere registros del negocio.',
+    photo: true
+  },
+  {
+    id: 'produccion-de-contenido',
+    label: 'Producción y edición de video',
+    category: 'CONTENIDO EN TU LOCAL',
+    title: [
+      'Un día de rodaje.',
+      'Un mes de contenido.'
+    ],
+    description: 'Vamos a tu negocio, dirigimos las tomas y editamos reels, historias y fotos para que tengas qué publicar durante todo el mes.',
+    price: 400,
+    unit: 'por mes',
+    deadline: 'A coordinar',
+    image: '/services/produccion-de-contenido.webp',
+    imageAlt: 'Cámara de video e iluminación para un rodaje.',
+    includes: [
+      'Una jornada mensual de hasta 4 horas en una locación de CABA, con guiones y dirección.',
+      '8 reels editados con subtítulos, 12 historias y 20 fotos de producto o del local.',
+      'Calendario de publicación, entrega de archivos y una ronda de ajustes.'
+    ],
+    exclusions: 'Traslados fuera de CABA, modelos, alquileres, publicación y atención de mensajes se cotizan aparte.',
+    photo: true
+  },
+  {
+    id: 'ventas-whatsapp',
+    label: 'Ventas por WhatsApp',
+    category: 'SEGUIMIENTO COMERCIAL',
+    title: [
+      'Pasaste el precio.',
+      '¿Y después?'
+    ],
+    description: 'Organizamos las consultas para que cada presupuesto tenga responsable, fecha de seguimiento y un próximo paso.',
+    price: 150,
+    unit: 'por mes',
+    deadline: 'A coordinar',
+    setup: '600',
+    setupFrom: true,
+    image: '/services/ventas-whatsapp.webp',
+    imageAlt: 'Teléfono con burbujas de conversación.',
+    includes: [
+      'Configuración de etapas, etiquetas y responsables para un equipo comercial.',
+      'Plantillas de respuesta, recordatorios y derivación de consultas a una persona.',
+      'Capacitación inicial y revisión mensual de presupuestos pendientes y cierres.'
+    ],
+    exclusions: 'Licencias, mensajes pagos, integraciones a medida y atención diaria aparte. Los contactos comerciales requieren autorización.',
+    photo: true
+  },
+  {
+    id: 'rentabilidad-publicitaria',
+    label: 'Rentabilidad publicitaria',
+    category: 'ANÁLISIS DE CAMPAÑAS',
+    title: [
+      'Llegan mensajes.',
+      '¿Queda margen?'
+    ],
+    description: 'Cruzamos inversión, ventas registradas y costos para estimar cuánto deja cada campaña después de pagar la publicidad.',
+    price: 350,
+    unit: 'por mes',
+    deadline: 'A coordinar',
+    image: '/services/rentabilidad-publicitaria.webp',
+    imageAlt: 'Panel con gráficos de inversión y calculadora.',
+    includes: [
+      'Auditoría de una cuenta y revisión del registro de ventas y costos.',
+      'Tablero por campaña o producto con costo por venta y margen estimado.',
+      'Reunión mensual para decidir dónde mantener, probar o reducir presupuesto.'
+    ],
+    exclusions: 'Requiere registros del cliente. Integraciones avanzadas y gestión de campañas aparte. La atribución puede ser parcial.',
+    photo: true
+  },
+  {
+    id: 'catalogos-inteligentes',
+    label: 'Catálogos inteligentes',
+    category: 'PRECIOS + STOCK',
+    title: [
+      'Actualizá una vez.',
+      'Vendé con el precio al día.'
+    ],
+    description: 'Conectamos la lista de precios con tu catálogo para que un cambio de costo o de stock no te obligue a rehacer cada ficha.',
+    price: 120,
+    unit: 'por mes',
+    deadline: 'A coordinar',
+    setup: '700',
+    setupFrom: true,
+    image: '/services/catalogos-inteligentes.webp',
+    imageAlt: 'Catálogo de zapatillas junto a una planilla digital.',
+    includes: [
+      'Organización de una planilla maestra con códigos, fotos, precios y stock.',
+      'Sincronización con un catálogo web compatible y control de errores.',
+      'Capacitación y revisión mensual de la sincronización.'
+    ],
+    exclusions: 'PDF, placas para redes, otros canales, licencias, hosting y conexiones con sistemas de gestión se cotizan según alcance.',
+    photo: true
+  },
+  {
+    id: 'clips-mercado-libre',
+    label: 'Videos para Mercado Libre',
+    category: 'DEMOSTRACIONES DE PRODUCTO',
+    title: [
+      'Que se vea',
+      'cómo funciona.'
+    ],
+    description: 'Mostrá el tamaño, el uso y los detalles que una foto deja afuera. Producimos clips verticales para acompañar tus publicaciones.',
+    price: 350,
+    unit: 'por pack de hasta 10 productos',
+    deadline: 'A coordinar',
+    image: '/services/clips-mercado-libre.webp',
+    imageAlt: 'Auriculares y cámara de celular para una demostración.',
+    includes: [
+      'Guion y demostración simple de hasta 10 productos en una sesión.',
+      'Un clip vertical editado por producto y una foto de detalle.',
+      'Revisión de títulos y atributos, archivos para cargar y adaptación para redes.'
+    ],
+    exclusions: 'El cliente provee los productos. Envíos, modelos, locaciones especiales, gestión de cuenta y pauta aparte. Mercado Libre decide la aprobación.',
+    photo: true
+  },
+  {
+    id: 'seo-buscadores-ia',
+    label: 'SEO y buscadores con IA',
+    category: 'VISIBILIDAD ORGÁNICA',
+    title: [
+      'Que te encuentren.',
+      'Que te entiendan.'
+    ],
+    description: 'Ordenamos tu web, fichas y perfiles para que buscadores y asistentes puedan interpretar qué vendés, dónde y en qué condiciones.',
+    price: 200,
+    unit: 'por mes',
+    deadline: 'A coordinar',
+    setup: '450',
+    setupFrom: true,
+    image: '/services/seo-buscadores-ia.webp',
+    imageAlt: 'Lupa naranja sobre una búsqueda digital.',
+    includes: [
+      'Auditoría técnica de un sitio y revisión de datos comerciales.',
+      'Mejoras en páginas prioritarias y datos estructurados según el contenido visible.',
+      'Revisión de Perfil de Empresa o Merchant Center si corresponde y seguimiento mensual.'
+    ],
+    exclusions: 'Desarrollo integral, pauta y redacción masiva aparte. No garantizamos posiciones, menciones ni recomendaciones de asistentes.',
+    photo: true
+  },
+  {
+    id: 'cotizadores-interactivos',
+    label: 'Cotizadores interactivos',
+    category: 'DESARROLLO A MEDIDA',
+    title: [
+      'De la pregunta',
+      'al presupuesto.'
+    ],
+    description: 'Creamos una calculadora o un configurador web para que tu cliente explore opciones y te envíe los datos que necesitás para cotizar.',
+    price: 800,
+    unit: 'por proyecto',
+    deadline: 'A coordinar',
+    image: '/services/cotizadores-interactivos.webp',
+    imageAlt: 'Calculadora, celular y muestras de materiales.',
+    includes: [
+      'Un cotizador responsive con reglas acordadas y validación de campos.',
+      'Resultado orientativo y envío de la consulta por WhatsApp o formulario.',
+      'Pruebas de escenarios, guía de uso y entrega del desarrollo.'
+    ],
+    exclusions: 'Hosting, mantenimiento, integraciones con sistemas externos y modelos de cálculo complejos se cotizan aparte.',
+    photo: true
+  },
+  {
+    id: 'reputacion-comercial',
+    label: 'Confianza y reputación',
+    category: 'EXPERIENCIA DE COMPRA',
+    title: [
+      'Antes de pagar,',
+      'quieren conocerte.'
+    ],
+    description: 'Mostrá quién atiende, cómo despachás y qué pasa si hay un problema. Producimos contenido que tu equipo puede compartir antes de cerrar una venta.',
+    price: 150,
+    unit: 'por mes',
+    deadline: 'A coordinar',
+    setup: '500',
+    setupFrom: true,
+    image: '/services/reputacion-comercial.webp',
+    imageAlt: 'Escudo con marca de verificación junto a un paquete.',
+    includes: [
+      'Revisión del proceso de compra y de las dudas que recibe el equipo.',
+      'Video de presentación y demostración del despacho con material del negocio.',
+      'Página de preguntas y garantías, guía de reseñas y revisión mensual de comentarios.'
+    ],
+    exclusions: 'Rodaje presencial, asesoramiento legal y cambios en medios de cobro aparte. Trabajamos con evidencia y testimonios autorizados.',
+    photo: true
+  },
+  {
+    id: 'marketing-industrial',
+    label: 'Marketing para pymes industriales',
+    category: 'DIRECCIÓN EXTERNA',
+    title: [
+      'Tu equipo fabrica.',
+      'Nosotros lo mostramos.'
+    ],
+    description: 'Convertimos proyectos técnicos en videos, fichas y campañas para que tus vendedores lleguen a compradores de otras empresas.',
+    price: 900,
+    unit: 'por mes',
+    deadline: 'A coordinar',
+    image: '/services/marketing-industrial.webp',
+    imageAlt: 'Brazo robótico industrial sobre una mesa de trabajo.',
+    includes: [
+      'Plan comercial mensual para una línea de negocio y selección de empresas objetivo.',
+      'Un caso técnico, edición de dos videos y cuatro publicaciones de LinkedIn con material provisto.',
+      'Preparación de una campaña de captación y revisión mensual de oportunidades con ventas.'
+    ],
+    exclusions: 'Pauta, bases pagas, rodaje en planta, gestión diaria de contactos, ferias y desarrollo web aparte. El equipo técnico valida las especificaciones.',
+    photo: true
   },
 ];
 

@@ -10,12 +10,13 @@ import styles from './service-showroom.module.css';
 import ShareService from './share-service';
 
 const number = (index: number) => String(index + 1).padStart(2, '0');
+const count = String(serviceCatalog.length).padStart(2, '0');
 const landingPrice = serviceCatalog.find(service => service.id === 'landing-qr')!.price;
 const corporatePrice = serviceCatalog.find(service => service.id === 'web-corporativa')!.price;
 const homeFaqs = [
-  { category: 'SERVICIOS', question: '¿Qué servicios ofrecemos?', answer: 'Asesoramiento digital, diseño web, tiendas online, gestión de Google Ads y Meta Ads, y automatizaciones con inteligencia artificial. Podés contratar cada solución por separado o combinarlas.', image: '/faq/faq-servicios.webp' },
+  { category: 'SERVICIOS', question: '¿Qué servicios ofrecemos?', answer: 'Asesoramiento digital, diseño web, tiendas online, dirección creativa, producción y edición de videos, publicidad, SEO, sistemas de venta por WhatsApp y marketing industrial. Podés contratar cada solución por separado o combinarlas.', image: '/faq/faq-servicios.webp' },
   { category: 'INVERSIÓN', question: '¿Cuánto cuesta un proyecto?', answer: <>Las landing pages comienzan en USD {formatServicePrice(landingPrice)}<Pesos usd={landingPrice} inline /> y las webs corporativas en USD {formatServicePrice(corporatePrice)}<Pesos usd={corporatePrice} inline />. El presupuesto final depende del alcance.</>, image: '/faq/faq-inversion.webp' },
-  { category: 'ALCANCE', question: '¿Trabajan en toda Argentina?', answer: 'Sí. Trabajamos de forma remota desde Buenos Aires con empresas, profesionales y emprendedores de todo el país.', image: '/faq/faq-alcance.webp' },
+  { category: 'ALCANCE', question: '¿Trabajan en toda Argentina?', answer: 'Sí. Trabajamos de forma remota desde Buenos Aires con empresas, profesionales y emprendedores de todo el país. Para producciones en el local coordinamos la ubicación y los traslados.', image: '/faq/faq-alcance.webp' },
   { category: 'INTEGRACIÓN', question: '¿Podemos conectar todo?', answer: 'Sí. Podemos integrar sitios web, campañas publicitarias, formularios, WhatsApp y automatizaciones para que funcionen como un mismo sistema.', image: '/faq/faq-integracion.webp' },
   { category: 'PLAZOS', question: '¿Cuánto tiempo lleva?', answer: 'Una landing suele llevar entre 5 y 7 días hábiles y una web corporativa entre 10 y 15. Los plazos comienzan luego de acordar el alcance y recibir el contenido necesario.', image: '/faq/faq-plazos.webp' },
   { category: 'CONTACTO', question: '¿Cómo empezamos?', answer: 'Escribinos por WhatsApp, contanos sobre tu negocio y te ayudamos a definir el alcance y el presupuesto de tu proyecto.', image: '/faq/faq-contacto.webp' },
@@ -60,8 +61,8 @@ export default function ServiceShowroom() {
     const mobileContainer = mobileRail.current;
     if (card && mobileContainer && mobileContainer.scrollWidth > mobileContainer.clientWidth) {
       mobileContainer.scrollTo({
-        left: card.offsetLeft - mobileContainer.offsetLeft - (mobileContainer.clientWidth - card.clientWidth) / 2,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        left: card.offsetLeft - (mobileContainer.clientWidth - card.clientWidth) / 2,
+        behavior: 'instant',
       });
     }
   }
@@ -116,6 +117,14 @@ export default function ServiceShowroom() {
         </Link>
 
         <RateNote />
+        <div className={styles.jump}>
+          <label>Elegí una solución
+            <select value={active} onChange={event => choose(Number(event.target.value))}>
+              {serviceCatalog.map((service, index) => <option key={service.id} value={index}>{number(index)} · {service.label}</option>)}
+            </select>
+          </label>
+          <Link href="/servicios">Comparar todos los servicios ↗</Link>
+        </div>
         <div className={styles.tabs} ref={rail} role="tablist" aria-label="Elegí un servicio">
           {serviceCatalog.map((service, index) => (
             <button key={service.id} type="button" role="tab" id={`tab-${service.id}`} aria-controls={`panel-${service.id}`} aria-selected={active === index} tabIndex={active === index ? 0 : -1}
@@ -130,11 +139,11 @@ export default function ServiceShowroom() {
             <article key={service.id} id={`panel-${service.id}`} role="tabpanel" aria-labelledby={`tab-${service.id}`} tabIndex={0} hidden={active !== index} className={styles.panel}>
               {active === index && <>
                 <div className={styles.visual}>
-                  <div className={styles.visualTop}><span>{service.category}</span><span>{number(index)} / 08</span></div>
-                  <Link className={styles.art} data-service={service.id} href={`/servicios/${service.id}`} aria-label={`Ver detalles de ${service.label}`} title={`Ver ${service.label}`}>
+                  <div className={styles.visualTop}><span>{service.category}</span><span>{number(index)} / {count}</span></div>
+                  <Link className={styles.art} data-photo={service.photo} data-service={service.id} href={`/servicios/${service.id}`} aria-label={`Ver detalles de ${service.label}`} title={`Ver ${service.label}`}>
                     {/* The central illustration from the approved carousel, with all offer text rendered as accessible HTML below. */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={service.image} width={941} height={1672} alt={service.imageAlt} loading="lazy" decoding="async" />
+                    <img src={service.image} width={service.photo ? 502 : 941} height={service.photo ? 502 : 1672} alt={service.imageAlt} loading="lazy" decoding="async" />
                   </Link>
                   <div className={styles.visualBottom}><span className={styles.signal} aria-hidden="true" /><span>{service.label}</span><span>DISEÑADO PARA TU NEGOCIO</span></div>
                 </div>
@@ -145,10 +154,10 @@ export default function ServiceShowroom() {
                   <p className={styles.description}>{service.description}</p>
                   <div className={styles.commercial}>
                     <div><span className={styles.metaLabel}>{service.setup ? 'HONORARIOS DESDE' : 'DESDE'}</span><p className={styles.price}><span>USD</span> {formatServicePrice(service.price)}</p><Pesos usd={service.price} /><span className={styles.unit}>{service.unit}</span></div>
-                    <div className={styles.deadline}><span className={styles.metaLabel}>{service.setup ? 'PUESTA EN MARCHA' : 'ENTREGA ESTIMADA'}</span><strong>{service.deadline}</strong><span className={styles.unit}>{service.setup ? '+ gestión continua' : 'implementación por única vez'}</span></div>
+                    <div className={styles.deadline}><span className={styles.metaLabel}>{service.unit === 'por mes' ? 'INICIO ESTIMADO' : 'ENTREGA ESTIMADA'}</span><strong>{service.deadline}</strong><span className={styles.unit}>{service.unit === 'por mes' ? 'servicio mensual' : 'por única vez'}</span></div>
                   </div>
-                  {service.setup && <p className={styles.setup}>Configuración inicial: <strong>USD {service.setup}</strong><Pesos usd={Number(service.setup)} inline /> por única vez.</p>}
-                  <div className={styles.actions}><a className={styles.cta} href={inquiry(service.label)} target="_blank" rel="noopener noreferrer">Quiero esta solución <ArrowUpRight size={21} aria-hidden="true" /></a><ShareService className={styles.shareButton} slug={service.id} label={service.label} /></div>
+                  {service.setup && <p className={styles.setup}>Configuración inicial{service.setupFrom ? ' desde' : ''} <strong>USD {service.setup}</strong><Pesos usd={Number(service.setup)} inline /> por única vez.</p>}
+                  <Link className={styles.more} href={`/servicios/${service.id}`}>Ver el servicio completo ↗</Link><div className={styles.actions}><a className={styles.cta} href={inquiry(service.label)} target="_blank" rel="noopener noreferrer">Quiero esta solución <ArrowUpRight size={21} aria-hidden="true" /></a><ShareService className={styles.shareButton} slug={service.id} label={service.label} /></div>
                   <details className={styles.scope}>
                     <summary>Qué incluye y qué cotizamos aparte <Plus size={19} aria-hidden="true" /></summary>
                     <ul>{service.includes.map(item => <li key={item}><Check size={15} aria-hidden="true" /><span>{item}</span></li>)}</ul>
@@ -162,12 +171,12 @@ export default function ServiceShowroom() {
 
         <div className={styles.mobileCarousel} ref={mobileRail} onScroll={syncMobileActive} aria-label="Servicios de Duggled. Deslizá hacia los costados para recorrerlos.">
           {serviceCatalog.map((service, index) => (
-            <article className={styles.mobileCard} key={`mobile-${service.id}`} ref={element => { mobileCards.current[index] = element; }} aria-label={`${number(index)} de 08: ${service.label}`}>
+            <article className={styles.mobileCard} key={`mobile-${service.id}`} ref={element => { mobileCards.current[index] = element; }} aria-label={`${number(index)} de ${count}: ${service.label}`}>
               <div className={styles.visual}>
-                <div className={styles.visualTop}><span>{service.category}</span><span>{number(index)} / 08</span></div>
-                <Link className={styles.art} data-service={service.id} href={`/servicios/${service.id}`} aria-label={`Ver detalles de ${service.label}`} title={`Ver ${service.label}`}>
+                <div className={styles.visualTop}><span>{service.category}</span><span>{number(index)} / {count}</span></div>
+                <Link className={styles.art} data-photo={service.photo} data-service={service.id} href={`/servicios/${service.id}`} aria-label={`Ver detalles de ${service.label}`} title={`Ver ${service.label}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={service.image} width={941} height={1672} alt={service.imageAlt} loading="lazy" decoding="async" />
+                  <img src={service.image} width={service.photo ? 502 : 941} height={service.photo ? 502 : 1672} alt={service.imageAlt} loading="lazy" decoding="async" />
                 </Link>
                 <div className={styles.visualBottom}><span className={styles.signal} aria-hidden="true" /><span>{service.label}</span><span>DESLIZÁ PARA VER MÁS</span></div>
               </div>
@@ -177,10 +186,10 @@ export default function ServiceShowroom() {
                 <p className={styles.description}>{service.description}</p>
                 <div className={styles.commercial}>
                   <div><span className={styles.metaLabel}>{service.setup ? 'HONORARIOS DESDE' : 'DESDE'}</span><p className={styles.price}><span>USD</span> {formatServicePrice(service.price)}</p><Pesos usd={service.price} /><span className={styles.unit}>{service.unit}</span></div>
-                  <div className={styles.deadline}><span className={styles.metaLabel}>{service.setup ? 'PUESTA EN MARCHA' : 'ENTREGA ESTIMADA'}</span><strong>{service.deadline}</strong><span className={styles.unit}>{service.setup ? '+ gestión continua' : 'implementación por única vez'}</span></div>
+                  <div className={styles.deadline}><span className={styles.metaLabel}>{service.unit === 'por mes' ? 'INICIO ESTIMADO' : 'ENTREGA ESTIMADA'}</span><strong>{service.deadline}</strong><span className={styles.unit}>{service.unit === 'por mes' ? 'servicio mensual' : 'por única vez'}</span></div>
                 </div>
-                {service.setup && <p className={styles.setup}>Configuración inicial: <strong>USD {service.setup}</strong><Pesos usd={Number(service.setup)} inline /> por única vez.</p>}
-                <div className={styles.actions}><a className={styles.cta} href={inquiry(service.label)} target="_blank" rel="noopener noreferrer">Quiero esta solución <ArrowUpRight size={21} aria-hidden="true" /></a><ShareService className={styles.shareButton} slug={service.id} label={service.label} /></div>
+                {service.setup && <p className={styles.setup}>Configuración inicial{service.setupFrom ? ' desde' : ''} <strong>USD {service.setup}</strong><Pesos usd={Number(service.setup)} inline /> por única vez.</p>}
+                <Link className={styles.more} href={`/servicios/${service.id}`}>Ver el servicio completo ↗</Link><div className={styles.actions}><a className={styles.cta} href={inquiry(service.label)} target="_blank" rel="noopener noreferrer">Quiero esta solución <ArrowUpRight size={21} aria-hidden="true" /></a><ShareService className={styles.shareButton} slug={service.id} label={service.label} /></div>
               </div>
             </article>
           ))}
@@ -191,7 +200,7 @@ export default function ServiceShowroom() {
 
         <div className={styles.pager}>
           <div className={styles.progress} aria-hidden="true"><span style={{ width: `${((active + 1) / serviceCatalog.length) * 100}%` }} /></div>
-          <span className={styles.current} aria-live="polite" aria-atomic="true">{number(active)} <span>/ 08</span><span className={styles.currentName}>{current.label}</span></span>
+          <span className={styles.current} aria-live="polite" aria-atomic="true">{number(active)} <span>/ {count}</span><span className={styles.currentName}>{current.label}</span></span>
           <div className={styles.arrows}><button type="button" onClick={() => choose(active - 1)} aria-label="Servicio anterior"><ArrowLeft size={20} /></button><button type="button" onClick={() => choose(active + 1)} aria-label="Servicio siguiente"><ArrowRight size={20} /></button></div>
         </div>
 

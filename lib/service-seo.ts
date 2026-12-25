@@ -1,5 +1,255 @@
 export type ServiceSeo = {keyword:string;intro:string;audience:string;benefits:string[];process:string[];faq:[string,string][]};
 export const serviceSeo:Record<string,ServiceSeo> = {
+  'direccion-creativa': {
+    keyword: 'Dirección creativa para anuncios de Instagram y Facebook',
+    intro: '¿Conviene abrir el video con el precio o mostrar primero cómo funciona el producto? Probamos ambas ideas con una misma oferta.',
+    audience: 'Para marcas que ya invierten en Meta y necesitan decidir qué producir en el próximo ciclo.',
+    benefits: [
+      'Una hipótesis por prueba',
+      'Versiones para distintos públicos',
+      'Decisiones basadas en consultas útiles'
+    ],
+    process: [
+      'Elegimos un producto, un objetivo y un presupuesto.',
+      'Editamos las versiones y acordamos qué cambia entre ellas.',
+      'Contrastamos los anuncios con la calidad de las consultas y definimos la siguiente prueba.'
+    ],
+    faq: [
+      [
+        '¿En qué se diferencia de la gestión de Meta Ads?',
+        'La gestión básica trabaja con piezas que ya tenés. Acá también ideamos los mensajes, escribimos los guiones y editamos las variantes.'
+      ],
+      [
+        '¿Tengo que filmar de cero?',
+        'Revisamos tu material y te indicamos qué tomas faltan. Si necesitás un rodaje, podemos presupuestarlo.'
+      ]
+    ]
+  },
+  'produccion-de-contenido': {
+    keyword: 'Producción de contenido y edición de reels en Buenos Aires',
+    intro: 'En una pizzería, el amasado, el horno y el primer corte pueden contar tres historias distintas. Planificamos las tomas antes de ir.',
+    audience: 'Para locales, talleres y profesionales que quieren mostrar su trabajo sin frenar la operación cada semana.',
+    benefits: [
+      'Guiones que el equipo puede decir con naturalidad',
+      'Material vertical listo para publicar',
+      'Un calendario ligado a tus fechas de venta'
+    ],
+    process: [
+      'Elegimos productos y preguntas frecuentes antes del rodaje.',
+      'Grabamos planos de detalle, demostraciones y escenas de trabajo.',
+      'Editamos, subtitulamos y ordenamos el material por fecha y formato.'
+    ],
+    faq: [
+      [
+        '¿Tengo que salir en cámara?',
+        'Podemos filmar manos, productos, procesos o integrantes del equipo que quieran participar.'
+      ],
+      [
+        '¿Pueden editar videos que ya grabé?',
+        'Sí. Revisamos el material y cotizamos solo edición si ya tenés las tomas.'
+      ]
+    ]
+  },
+  'ventas-whatsapp': {
+    keyword: 'Sistema de ventas y seguimiento por WhatsApp',
+    intro: 'Cuando alguien pregunta por un equipo y queda en confirmar, el vendedor puede ver cuándo retomar la conversación y qué le ofreció.',
+    audience: 'Para negocios que reciben consultas por redes y cierran pedidos por chat.',
+    benefits: [
+      'Consultas asignadas a un vendedor',
+      'Presupuestos con fecha de seguimiento',
+      'Motivos de pérdida visibles'
+    ],
+    process: [
+      'Revisamos el recorrido de una consulta con ejemplos sin datos personales.',
+      'Configuramos el registro en una planilla o CRM compatible y probamos las alertas.',
+      'Entrenamos al equipo y revisamos las oportunidades que quedaron abiertas.'
+    ],
+    faq: [
+      [
+        '¿Responde un bot a mis clientes?',
+        'El punto de partida son los recordatorios al equipo. Si necesitás respuestas automáticas, definimos los casos y cuándo interviene una persona.'
+      ],
+      [
+        '¿Puedo seguir con mi número?',
+        'Lo revisamos antes de avanzar. Algunas funciones dependen de la cuenta, el proveedor y las integraciones disponibles.'
+      ]
+    ]
+  },
+  'rentabilidad-publicitaria': {
+    keyword: 'Auditoría de rentabilidad de campañas digitales',
+    intro: 'Un anuncio con menos mensajes puede dejar más margen si atrae pedidos más rentables. Revisamos los números detrás de cada consulta.',
+    audience: 'Para comercios que ya pautan y pueden compartir ventas, devoluciones y costos por producto.',
+    benefits: [
+      'Costo por venta registrada',
+      'Margen después de pauta',
+      'Operaciones sin atribuir identificadas'
+    ],
+    process: [
+      'Acordamos qué costos descontar y cómo reconocer una venta.',
+      'Comparamos las plataformas con los pedidos y separamos las coincidencias dudosas.',
+      'Presentamos escenarios de inversión con sus límites y supuestos.'
+    ],
+    faq: [
+      [
+        '¿Hace falta un sistema de gestión?',
+        'Podemos empezar con una planilla de ventas, costos y origen de la consulta.'
+      ],
+      [
+        '¿Qué pasa con las ventas sin origen conocido?',
+        'Las mostramos por separado. No las asignamos a un anuncio sin evidencia.'
+      ]
+    ]
+  },
+  'catalogos-inteligentes': {
+    keyword: 'Automatización de catálogos y listas de precios',
+    intro: 'Un mayorista puede cambiar el costo de una línea en Google Sheets y revisar el precio de venta antes de actualizar el catálogo.',
+    audience: 'Para distribuidores, importadores y comercios con cambios frecuentes de precios o disponibilidad.',
+    benefits: [
+      'Una fuente de precios por producto',
+      'Datos incompletos señalados antes de publicar',
+      'Menos carga repetida para el equipo'
+    ],
+    process: [
+      'Revisamos los códigos y las reglas de precios con una muestra.',
+      'Probamos cambios, faltantes y productos sin stock en un entorno de prueba.',
+      'Validamos el catálogo con vos y dejamos un registro de actualizaciones.'
+    ],
+    faq: [
+      [
+        '¿Se puede trabajar en dólares y pesos?',
+        'Sí. Definimos juntos la fuente de cotización y qué hacer si el dato está desactualizado.'
+      ],
+      [
+        '¿Puedo aprobar los cambios?',
+        'Sí. Podemos separar la revisión de precios del paso de publicación.'
+      ]
+    ]
+  },
+  'clips-mercado-libre': {
+    keyword: 'Producción de Clips para Mercado Libre',
+    intro: '¿Qué trae la caja? ¿Cómo se conecta? ¿Entra en una mochila? Cada video responde una pregunta que puede frenar la compra.',
+    audience: 'Para vendedores que necesitan explicar diferencias entre modelos o mostrar productos en uso.',
+    benefits: [
+      'Escala real del producto',
+      'Detalle de accesorios incluidos',
+      'Material reutilizable en redes'
+    ],
+    process: [
+      'Leemos preguntas frecuentes y reseñas para preparar la demostración.',
+      'Filmamos el producto real y editamos una pieza por artículo.',
+      'Revisamos los requisitos de Clips y entregamos los archivos identificados por código.'
+    ],
+    faq: [
+      [
+        '¿Es lo mismo que optimizar una publicación?',
+        'La optimización trabaja sobre tus textos y fotos. Este pack incluye producción audiovisual del producto.'
+      ],
+      [
+        '¿Pueden usar material de mi marca?',
+        'Sí, si tenés permiso de uso y muestra con precisión el modelo publicado.'
+      ]
+    ]
+  },
+  'seo-buscadores-ia': {
+    keyword: 'SEO para Google y buscadores con inteligencia artificial',
+    intro: 'Si tu ficha muestra un precio y la tienda otro, el comprador duda. Revisamos que cada canal describa la misma oferta.',
+    audience: 'Para comercios con catálogo y empresas que reciben consultas por productos, servicios o zonas de cobertura.',
+    benefits: [
+      'Información comercial coherente',
+      'Páginas accesibles para buscadores',
+      'Consultas orgánicas medibles'
+    ],
+    process: [
+      'Relevamos búsquedas reales, páginas indexadas y datos faltantes.',
+      'Corregimos información de productos y servicios en las páginas elegidas.',
+      'Controlamos la indexación, los clics y las consultas que se pueden identificar.'
+    ],
+    faq: [
+      [
+        '¿Me pueden asegurar que aparezca en ChatGPT?',
+        'No. La selección de fuentes depende de cada sistema. Trabajamos sobre contenido propio, verificable y accesible.'
+      ],
+      [
+        '¿Cómo se evalúa el trabajo?',
+        'Comparamos consultas, impresiones y clics con el punto de partida e indicamos dónde faltan datos.'
+      ]
+    ]
+  },
+  'cotizadores-interactivos': {
+    keyword: 'Desarrollo de cotizadores y simuladores web',
+    intro: 'En un plan canje, el cliente elige modelo, capacidad y estado del equipo. El vendedor recibe la ficha y confirma el valor tras la inspección.',
+    audience: 'También sirve para presupuestar obras, armar un evento o configurar un mueble a medida.',
+    benefits: [
+      'Preguntas adaptadas al producto',
+      'Estimaciones con condiciones claras',
+      'Consultas listas para revisar'
+    ],
+    process: [
+      'Probamos tu fórmula con presupuestos reales y casos límite.',
+      'Diseñamos el recorrido para celular y acordamos qué datos solicitar.',
+      'Validamos resultados con el responsable comercial y publicamos.'
+    ],
+    faq: [
+      [
+        '¿Tengo que mostrar el precio exacto?',
+        'Podés indicar un rango, una estimación o enviar los datos para revisión del vendedor.'
+      ],
+      [
+        '¿Se puede integrar a mi web actual?',
+        'Revisamos la plataforma antes de cotizar y definimos si conviene incrustarlo o alojarlo en una página propia.'
+      ]
+    ]
+  },
+  'reputacion-comercial': {
+    keyword: 'Reputación digital y confianza para ventas a distancia',
+    intro: 'Cuando alguien compra desde otra provincia, necesita verificar a quién le paga y cómo va a recibir el pedido. Le damos esa información en un enlace.',
+    audience: 'Para comercios que venden a distancia y reciben preguntas sobre identidad, pagos, cambios o envíos.',
+    benefits: [
+      'Datos del comercio verificables',
+      'Proceso de despacho documentado',
+      'Respuestas coherentes ante reclamos'
+    ],
+    process: [
+      'Identificamos dónde surgen dudas y señalamos problemas operativos.',
+      'Validamos las condiciones con el negocio y editamos el recorrido de compra.',
+      'Entregamos la página, preparamos respuestas y revisamos reseñas reales.'
+    ],
+    faq: [
+      [
+        '¿Pueden conseguir reseñas positivas?',
+        'Ayudamos a pedir opiniones honestas a compradores reales. No compramos ni inventamos comentarios.'
+      ],
+      [
+        '¿La página certifica que una compra es segura?',
+        'No es una certificación. Presenta datos, políticas y procesos que el comprador puede verificar.'
+      ]
+    ]
+  },
+  'marketing-industrial': {
+    keyword: 'Departamento externo de marketing para pymes industriales',
+    intro: 'Una instalación terminada puede convertirse en una ficha para compras, una demostración para mantenimiento y una presentación para gerencia.',
+    audience: 'Para fabricantes, integradores y distribuidores que venden soluciones técnicas a otras empresas.',
+    benefits: [
+      'Argumentos adaptados a cada decisor',
+      'Casos reales para acompañar presupuestos',
+      'Seguimiento de reuniones y pedidos de cotización'
+    ],
+    process: [
+      'Entrevistamos a ventas y al responsable técnico para elegir una aplicación.',
+      'Documentamos el problema, la solución y los resultados comprobables.',
+      'Preparamos la campaña y revisamos qué oportunidades avanzaron.'
+    ],
+    faq: [
+      [
+        '¿Podemos mantener la confidencialidad de una obra?',
+        'Sí. Acordamos qué información se puede mostrar y pedimos aprobación antes de publicar.'
+      ],
+      [
+        '¿Cómo se mide si la venta lleva meses?',
+        'Seguimos las etapas intermedias, desde una consulta calificada hasta una reunión, muestra o pedido de presupuesto.'
+      ]
+    ]
+  },
   "asesoramiento-digital": {
     keyword: 'Asesoramiento digital para emprendedores en Argentina',
     intro: 'Asesoramiento para redes sociales, sitios web y emprendimientos digitales. Revisamos tu caso y definimos juntos qué priorizar.',

@@ -143,3 +143,23 @@
 
 .advisory { margin-bottom: 0 }
 @media(min-width:901px) and (max-width:1050px) { .advisory { grid-template-columns: 1fr auto auto } .advisoryArt { display: none } }
+
+.jump{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:12px 0 24px}
+.jump label{display:none}
+.jump a,.more{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:600;color:#ff895e;text-underline-offset:4px}
+.more{margin-top:12px}
+.jump a:hover,.more:hover{text-decoration:underline}
+.art[data-photo=true] img{top:0;height:100%;object-fit:cover;object-position:center}
+@media(min-width:761px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ .jump{display:block;margin-bottom:16px}
+ .jump label{display:grid;gap:9px;color:#c7c7bc;font-size:13px}
+ .jump select{width:100%;max-width:100%;min-width:0;color:#fff;background:#1f201e;border:1px solid #ffffff42;border-radius:6px;font:inherit;font-size:16px;padding:12px 8px}
+ .mobileCarousel{position:relative}
+ .mobileDots{gap:clamp(3px,1.7vw,9px)}
+ .mobileCard .art{aspect-ratio:1.5}
+ .mobileCard .art img{object-position:50% 52%}
+ .mobileCard .art[data-service=mercado-libre] img{object-position:50% 55%}
+ .mobileCard .art[data-photo=true] img{object-position:center}
+ .mobileCard .offer h3{overflow-wrap:anywhere}
+}
